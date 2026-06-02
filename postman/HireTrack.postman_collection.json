@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "HireTrack API",
+    "description": "Job Application Tracker — Java HttpServer REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "List Jobs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/jobs"
+      }
+    },
+    {
+      "name": "List Applications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/applications"
+      }
+    },
+    {
+      "name": "Filter Applications By Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/applications?status=Interview",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "applications"],
+          "query": [
+            {
+              "key": "status",
+              "value": "Interview"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Application",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"applicantId\": 1,\n  \"jobId\": 2,\n  \"appliedDate\": \"2026-06-01\"\n}"
+        },
+        "url": "{{baseUrl}}/api/applications"
+      }
+    },
+    {
+      "name": "Update Application Status",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Screening\",\n  \"notes\": \"Resume shortlisted\"\n}"
+        },
+        "url": "{{baseUrl}}/api/applications/3/status"
+      }
+    },
+    {
+      "name": "Application Status History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/applications/1/history"
+      }
+    }
+  ]
+}

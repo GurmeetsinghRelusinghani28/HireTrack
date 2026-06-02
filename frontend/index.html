@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HireTrack — Job Application Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo">HT</span>
+      <div>
+        <h1>HireTrack</h1>
+        <p>Job Application Tracker</p>
+      </div>
+    </div>
+    <div id="apiStatus" class="status-badge">Checking API…</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="jobs">Jobs</button>
+    <button class="tab" data-tab="applications">Applications</button>
+    <button class="tab" data-tab="apply">Apply</button>
+    <button class="tab" data-tab="status">Update Status</button>
+  </nav>
+
+  <main>
+    <section id="panel-jobs" class="panel active">
+      <div class="card">
+        <h2>Add Job</h2>
+        <form id="formJob" class="grid-form">
+          <label>Title <input name="title" required placeholder="Java Developer" /></label>
+          <label>Company <input name="company" required placeholder="Google" /></label>
+          <label>Location <input name="location" placeholder="Pune" /></label>
+          <label>Status
+            <select name="statusType">
+              <option value="OPEN">OPEN</option>
+              <option value="CLOSED">CLOSED</option>
+              <option value="ON_HOLD">ON_HOLD</option>
+            </select>
+          </label>
+          <button type="submit" class="btn primary">Save Job</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Open Positions</h2>
+        <div id="jobsList" class="list">Loading…</div>
+      </div>
+    </section>
+
+    <section id="panel-applications" class="panel">
+      <div class="card toolbar">
+        <h2>Applications</h2>
+        <label>Filter status
+          <select id="filterStatus">
+            <option value="">All</option>
+            <option>Applied</option>
+            <option>Screening</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+          </select>
+        </label>
+        <button id="btnRefreshApps" class="btn">Refresh</button>
+      </div>
+      <div class="card">
+        <div id="appsList" class="list">Loading…</div>
+      </div>
+    </section>
+
+    <section id="panel-apply" class="panel">
+      <div class="card">
+        <h2>Add Applicant</h2>
+        <form id="formApplicant" class="grid-form">
+          <label>Name <input name="name" required /></label>
+          <label>Email <input name="email" type="email" required /></label>
+          <label>Phone <input name="phone" /></label>
+          <button type="submit" class="btn primary">Save Applicant</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Apply for Job</h2>
+        <form id="formApply" class="grid-form">
+          <label>Applicant
+            <select name="applicantId" id="selectApplicant" required></select>
+          </label>
+          <label>Job
+            <select name="jobId" id="selectJob" required></select>
+          </label>
+          <label>Applied date <input name="appliedDate" type="date" /></label>
+          <button type="submit" class="btn primary">Submit Application</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="panel-status" class="panel">
+      <div class="card">
+        <h2>Update Application Status</h2>
+        <form id="formStatus" class="grid-form">
+          <label>Application ID <input name="applicationId" type="number" min="1" required /></label>
+          <label>New status
+            <select name="status" required>
+              <option>Screening</option>
+              <option>Interview</option>
+              <option>Offer</option>
+              <option>Rejected</option>
+            </select>
+          </label>
+          <label>Notes <input name="notes" placeholder="Optional" /></label>
+          <button type="submit" class="btn primary">Update</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Status History</h2>
+        <form id="formHistory" class="inline-form">
+          <input name="applicationId" type="number" min="1" placeholder="Application ID" required />
+          <button type="submit" class="btn">Load History</button>
+        </form>
+        <div id="historyList" class="list muted">Enter an application ID above.</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>
